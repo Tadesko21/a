@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYSTEM WARNING - PRENOS DÁT</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #050505;
+      color: #ff3b30;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: color 0.2s ease;
+    }
+    body.done { color: #30d158; }
+    .window {
+      width: 100%;
+      max-width: 780px;
+      border: 1px solid currentColor;
+      border-radius: 10px;
+      background: #0b0b0b;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid currentColor;
+      font-size: 13px;
+    }
+    .close-btn {
+      background: transparent;
+      color: currentColor;
+      border: 1px solid currentColor;
+      border-radius: 6px;
+      padding: 2px 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    pre {
+      padding: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 260px;
+    }
+  </style>
+</head>
+<body>
+  <div class="window" id="win">
+    <div class="bar">
+      <span id="title">SYSTEM WARNING - PRENOS DÁT</span>
+      <button class="close-btn" id="closeBtn" title="Zavrieť">✕</button>
+    </div>
+    <pre id="out"></pre>
+  </div>
+
+  <script>
+    const out = document.getElementById("out");
+    const title = document.getElementById("title");
+    const closeBtn = document.getElementById("closeBtn");
+    const win = document.getElementById("win");
+
+    const steps = [
+      { t: 0,    line: "[!] PRIPOJENIE K VZDIALENÉMU SERVERU...\n[!] SPÚŠŤAM KOPÍROVANIE SÚBOROV...\n\n" },
+      { t: 1000, line: "[20%] Odosielam: C:\\Users\\Dokumenty\\fotky.zip ... OK\n" },
+      { t: 2000, line: "[40%] Odosielam: C:\\Users\\Plocha\\hesla_a_ucty.txt ... OK\n" },
+      { t: 3000, line: "[60%] Odosielam: C:\\Users\\Stiahnute\\historia.log ... OK\n" },
+      { t: 4000, line: "[80%] Odosielam: C:\\Users\\Hry\\ulozena_hra.sav ... OK\n" },
+      { t: 5000, line: "[100%] Prenos dát dokončený!\n" },
+      { t: 5600, clear: true, done: true, title: "GymBeam Výherca",
+        line: "==========================================\n" +
+              "       ŽARTUJEM! BOL TO LEN PRANK :)\n" +
+              "==========================================\n\n" +
+              "Sem si dopíš svoj vlastný záverečný text.\n" +
+              "Okno zostane otvorené, kým ho nezavrieš krížikom." }
+    ];
+
+    steps.forEach(s => {
+      setTimeout(() => {
+        if (s.clear) out.textContent = "";
+        if (s.title) {
+          title.textContent = s.title;
+          document.title = s.title;
+        }
+        if (s.done) document.body.classList.add("done");
+        out.textContent += s.line;
+      }, s.t);
+    });
+
+    closeBtn.addEventListener("click", () => {
+      window.close();
+      win.style.display = "none";
+    });
+  </script>
+</body>
+</html>
